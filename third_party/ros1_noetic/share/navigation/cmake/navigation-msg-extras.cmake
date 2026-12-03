@@ -1,0 +1,2 @@
+set(navigation_MESSAGE_FILES "msg/ErrorInfo.msg;msg/LocalMap.msg;msg/LocalMapData.msg;msg/ModuleStatus.msg;msg/NavigationState.msg;msg/TaskType.msg;msg/Translation.msg;msg/Waypoint.msg;msg/NavigationAction.msg;msg/NavigationActionGoal.msg;msg/NavigationActionResult.msg;msg/NavigationActionFeedback.msg;msg/NavigationGoal.msg;msg/NavigationResult.msg;msg/NavigationFeedback.msg")
+set(navigation_SERVICE_FILES "")

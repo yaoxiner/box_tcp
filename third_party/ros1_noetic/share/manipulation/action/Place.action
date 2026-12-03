@@ -1,0 +1,9 @@
+# Goal 
+manipulation/ObjPose obj_pose  # 物体位姿
+---
+# Result
+bool success  # 是否成功
+string message  # 反馈信息
+---
+# Feedback
+string message  # 反馈信息

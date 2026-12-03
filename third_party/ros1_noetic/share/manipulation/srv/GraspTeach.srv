@@ -1,0 +1,7 @@
+# Request
+string which_arm  # 手臂选择，可选值：["left", "right"]
+string object_label  # 物体名称
+---
+# Response
+bool success  # 是否成功
+string message  # 反馈信息

@@ -1,0 +1,16 @@
+(cl:in-package legged_messages-msg)
+(cl:export '(HEADER-VAL
+          HEADER
+          WBC_PLANNED_TORQUE-VAL
+          WBC_PLANNED_TORQUE
+          WBC_PLANNED_JOINT_ACC-VAL
+          WBC_PLANNED_JOINT_ACC
+          WBC_PLANNED_BODY_ACC-VAL
+          WBC_PLANNED_BODY_ACC
+          WBC_PLANNED_CONTACT_FORCE-VAL
+          WBC_PLANNED_CONTACT_FORCE
+          WBC_PLANNED_JOINT_POS-VAL
+          WBC_PLANNED_JOINT_POS
+          WBC_PLANNED_JOINT_VEL-VAL
+          WBC_PLANNED_JOINT_VEL
+))

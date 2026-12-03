@@ -1,0 +1,10 @@
+{
+  "mode": "prompt_free",
+  "model": "yoloe-11s-seg-pf.pt",
+  "sam_model": "sam2.1_t.pt",
+  "sam_imgsz": 1024,
+  "roi": [550, 380, 1100, 720],
+  "confidence": 0.15,
+  "imgsz": 1600,
+  "min_mask_pixels": 250
+}

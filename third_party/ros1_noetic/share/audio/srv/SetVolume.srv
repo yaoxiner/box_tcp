@@ -1,0 +1,12 @@
+# 音量设置服务
+# 服务名: /zj_humanoid/audio/speaker/set_volume
+
+# Request
+int32 volume              # 音量值 (0-100)
+
+---
+
+# Response
+bool success              # 执行是否成功
+string message            # 返回消息
+int32 status              # 状态码

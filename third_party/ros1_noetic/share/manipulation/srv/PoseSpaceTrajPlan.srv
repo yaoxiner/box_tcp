@@ -1,0 +1,8 @@
+# Request
+string which_arm               # 手臂选择, "left" or "right"
+geometry_msgs/Pose[] waypoints # 目标路点（笛卡尔空间）
+---
+# Response
+bool success                      # 是否成功
+string message                    # 反馈信息
+trajectory_msgs/JointTrajectory ros_trajectory # 规划生成的关节空间轨迹

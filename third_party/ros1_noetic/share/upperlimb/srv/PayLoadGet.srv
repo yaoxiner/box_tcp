@@ -1,0 +1,20 @@
+int8 arm_type                          # 机器人身体部位。 仅当全身控制时有用,用来指定当前要控制的目标部位,可以通过8421码进行叠加。参考 ArmTypeEnum.msg
+---
+bool success
+string message
+upperlimb/PayLoad payload              # 负载信息
+
+
+
+
+
+
+#* ---------------------
+#* | ID | ArmType   | 
+#* ---------------------
+#* | 1  | LEFT_ARM  | 
+#* | 2  | RIGHT_ARM |  
+#* | 4  | NECK      |  
+#* | 8  | WAIST     |  
+#* | 16 | LIFT      |  
+#* ----------------------

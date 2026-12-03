@@ -1,0 +1,4 @@
+---
+bool success
+string message
+string[] files        # 返回符合要求的文件名称

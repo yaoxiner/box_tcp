@@ -1,0 +1,5 @@
+#充电控制
+bool enable  # true=开启充电, false=关闭充电
+---
+bool success
+string message

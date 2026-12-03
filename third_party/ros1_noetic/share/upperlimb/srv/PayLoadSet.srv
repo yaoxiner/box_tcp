@@ -1,0 +1,19 @@
+upperlimb/PayLoad payload              # 负载信息
+int8 arm_type                          # 该数据结构只支持左臂或右臂,参考 ArmTypeEnum.msg
+---
+bool success
+string message
+
+
+
+
+
+#* ---------------------
+#* | ID | ArmType   | 
+#* ---------------------
+#* | 1  | LEFT_ARM  | 
+#* | 2  | RIGHT_ARM |  
+#* | 4  | NECK      |  
+#* | 8  | WAIST     |  
+#* | 16 | LIFT      |  
+#* ----------------------

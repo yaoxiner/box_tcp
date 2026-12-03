@@ -1,0 +1,26 @@
+# Model-based FoundationPose only. No Kaolin, BundleSDF CUDA ops, training tools or GUI.
+numpy==1.26.4
+scipy
+scikit-learn
+h5py
+joblib
+PyYAML
+ruamel.yaml
+opencv-python-headless<4.12
+opencv-python==4.11.0.86
+imageio
+open3d
+trimesh
+transformations
+matplotlib
+pandas<3
+Pillow
+pyrender
+PyOpenGL
+kornia
+omegaconf
+psutil
+tqdm
+warp-lang
+einops
+ultralytics

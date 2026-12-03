@@ -1,0 +1,8 @@
+# Request
+string camera_name  # 相机名称，可选值：["sacrum_to_hand", "left_in_hand", "right_in_hand"]
+string purpose  # 目的，可选值：["extrinsic", "intrinsic"]
+string mode  # 模式，可选值：["from_folder", "run_trajectory"]
+---
+# Response
+bool success  # 是否成功
+string message  # 反馈信息

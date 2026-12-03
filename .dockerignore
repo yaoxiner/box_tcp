@@ -1,0 +1,17 @@
+**/.git
+**/__pycache__
+third_party/foundation-pose-inference-library
+third_party/FoundationPose/assets
+third_party/FoundationPose/docker
+third_party/FoundationPose/demo_data
+third_party/FoundationPose/weights
+third_party/FoundationPose/bundlesdf
+third_party/ros1_noetic/reference
+models/**/*.FCStd
+models/**/*.step
+models/*.pt
+outputs
+input
+weights
+build.log
+weights_download.log

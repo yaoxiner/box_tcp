@@ -1,0 +1,29 @@
+services:
+  box-foundationpose:
+    image: box-foundationpose:cuda128
+    pull_policy: never
+    network_mode: host
+    ipc: host
+    restart: "no"
+    command: ["--max-frames", "${BOX_MAX_FRAMES:-3}"]
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    devices:
+      - /dev/nvidia0
+      - /dev/nvidiactl
+      - /dev/nvidia-uvm
+    environment:
+      ROS_MASTER_URI: ${ROS_MASTER_URI:-http://192.168.217.1:11311}
+      BOX_ID: ${BOX_ID:?Set BOX_ID to the visible box CAD ID}
+      BOX_BACKGROUND_DEPTH: ${BOX_BACKGROUND_DEPTH:-}
+      BOX_FOREGROUND_ROI: ${BOX_FOREGROUND_ROI:-550,380,1100,700}
+      BOX_SUPPORT_ROI: ${BOX_SUPPORT_ROI:-}
+      BOX_POSE_TOPIC: ${BOX_POSE_TOPIC:-/box_tcp/pose}
+      ROS_LOG_DIR: /tmp/box_sam2_ros_logs
+    volumes:
+      - ${BOX_LIBCUDA_PATH:-/usr/lib/x86_64-linux-gnu/libcuda.so.1}:/usr/lib/x86_64-linux-gnu/libcuda.so.1:ro
+      - ${BOX_PTX_PATH:-/usr/lib/x86_64-linux-gnu/libnvidia-ptxjitcompiler.so.1}:/usr/lib/x86_64-linux-gnu/libnvidia-ptxjitcompiler.so.1:ro
+      - ./weights:/opt/foundationpose/weights:ro
+      - ./models:/work/models:ro
+      - ./grasp/config:/work/grasp_config:ro
+      - ./input:/work/input:ro
+      - ./outputs:/work/outputs

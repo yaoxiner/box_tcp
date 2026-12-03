@@ -1,0 +1,41 @@
+
+(cl:in-package :asdf)
+
+(defsystem "navigation-msg"
+  :depends-on (:roslisp-msg-protocol :roslisp-utils :actionlib_msgs-msg
+               :geometry_msgs-msg
+               :nav_msgs-msg
+               :std_msgs-msg
+)
+  :components ((:file "_package")
+    (:file "ErrorInfo" :depends-on ("_package_ErrorInfo"))
+    (:file "_package_ErrorInfo" :depends-on ("_package"))
+    (:file "LocalMap" :depends-on ("_package_LocalMap"))
+    (:file "_package_LocalMap" :depends-on ("_package"))
+    (:file "LocalMapData" :depends-on ("_package_LocalMapData"))
+    (:file "_package_LocalMapData" :depends-on ("_package"))
+    (:file "ModuleStatus" :depends-on ("_package_ModuleStatus"))
+    (:file "_package_ModuleStatus" :depends-on ("_package"))
+    (:file "NavigationAction" :depends-on ("_package_NavigationAction"))
+    (:file "_package_NavigationAction" :depends-on ("_package"))
+    (:file "NavigationActionFeedback" :depends-on ("_package_NavigationActionFeedback"))
+    (:file "_package_NavigationActionFeedback" :depends-on ("_package"))
+    (:file "NavigationActionGoal" :depends-on ("_package_NavigationActionGoal"))
+    (:file "_package_NavigationActionGoal" :depends-on ("_package"))
+    (:file "NavigationActionResult" :depends-on ("_package_NavigationActionResult"))
+    (:file "_package_NavigationActionResult" :depends-on ("_package"))
+    (:file "NavigationFeedback" :depends-on ("_package_NavigationFeedback"))
+    (:file "_package_NavigationFeedback" :depends-on ("_package"))
+    (:file "NavigationGoal" :depends-on ("_package_NavigationGoal"))
+    (:file "_package_NavigationGoal" :depends-on ("_package"))
+    (:file "NavigationResult" :depends-on ("_package_NavigationResult"))
+    (:file "_package_NavigationResult" :depends-on ("_package"))
+    (:file "NavigationState" :depends-on ("_package_NavigationState"))
+    (:file "_package_NavigationState" :depends-on ("_package"))
+    (:file "TaskType" :depends-on ("_package_TaskType"))
+    (:file "_package_TaskType" :depends-on ("_package"))
+    (:file "Translation" :depends-on ("_package_Translation"))
+    (:file "_package_Translation" :depends-on ("_package"))
+    (:file "Waypoint" :depends-on ("_package_Waypoint"))
+    (:file "_package_Waypoint" :depends-on ("_package"))
+  ))

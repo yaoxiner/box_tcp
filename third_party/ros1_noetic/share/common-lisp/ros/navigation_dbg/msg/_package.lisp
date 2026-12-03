@@ -1,0 +1,33 @@
+(cl:defpackage navigation_dbg-msg
+  (:use )
+  (:export
+   "<BRAKETYPE>"
+   "BRAKETYPE"
+   "<CONTROL>"
+   "CONTROL"
+   "<CONTROLSTAMPED>"
+   "CONTROLSTAMPED"
+   "<CONTROLLERSTATE>"
+   "CONTROLLERSTATE"
+   "<GEAR>"
+   "GEAR"
+   "<MPCTRAJECTORY>"
+   "MPCTRAJECTORY"
+   "<PHASE>"
+   "PHASE"
+   "<PHASESTAMPED>"
+   "PHASESTAMPED"
+   "<PLANNERSTATE>"
+   "PLANNERSTATE"
+   "<SEGMENT>"
+   "SEGMENT"
+   "<STATE>"
+   "STATE"
+   "<STATESTAMPED>"
+   "STATESTAMPED"
+   "<TRAJECTORY>"
+   "TRAJECTORY"
+   "<VERSION>"
+   "VERSION"
+  ))
+

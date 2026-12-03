@@ -1,0 +1,11 @@
+string filename              # 动作文件名称 (只检索后缀为.h5的文件,且符合内置规范的h5文件)
+string alias                 # 动作别名,如果为空,默认为动作文件名称
+---
+bool success
+string message
+upperlimb/MotionInfo info    # 如果成功加载,则为该动作的详细信息. (详细信息中会返回动作文件的第一个点数据,用户可利用该点数据自行运行到第一个点,然后再决定是否执行动作文件)
+
+
+
+# 当进行load时,alias可以为空,为空默认为动作文件名称
+# 当进行unload时,filename和alias可以只传一个,也可以都传,但是都传的话,需要确保两者是匹配的,否则会unload failed

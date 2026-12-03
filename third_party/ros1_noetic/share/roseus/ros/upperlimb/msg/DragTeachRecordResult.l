@@ -1,0 +1,145 @@
+;; Auto-generated. Do not edit!
+
+
+(when (boundp 'upperlimb::DragTeachRecordResult)
+  (if (not (find-package "UPPERLIMB"))
+    (make-package "UPPERLIMB"))
+  (shadow 'DragTeachRecordResult (find-package "UPPERLIMB")))
+(unless (find-package "UPPERLIMB::DRAGTEACHRECORDRESULT")
+  (make-package "UPPERLIMB::DRAGTEACHRECORDRESULT"))
+
+(in-package "ROS")
+;;//! \htmlinclude DragTeachRecordResult.msg.html
+
+
+(intern "*SUCCESS*" (find-package "UPPERLIMB::DRAGTEACHRECORDRESULT"))
+(shadow '*SUCCESS* (find-package "UPPERLIMB::DRAGTEACHRECORDRESULT"))
+(defconstant upperlimb::DragTeachRecordResult::*SUCCESS* 0)
+(intern "*ROBOT_CONTROL_STATE_EXCEPTION*" (find-package "UPPERLIMB::DRAGTEACHRECORDRESULT"))
+(shadow '*ROBOT_CONTROL_STATE_EXCEPTION* (find-package "UPPERLIMB::DRAGTEACHRECORDRESULT"))
+(defconstant upperlimb::DragTeachRecordResult::*ROBOT_CONTROL_STATE_EXCEPTION* 1)
+(intern "*FILE_NAME_EXISTED*" (find-package "UPPERLIMB::DRAGTEACHRECORDRESULT"))
+(shadow '*FILE_NAME_EXISTED* (find-package "UPPERLIMB::DRAGTEACHRECORDRESULT"))
+(defconstant upperlimb::DragTeachRecordResult::*FILE_NAME_EXISTED* 2)
+(intern "*FILE_SAVE_FAILED*" (find-package "UPPERLIMB::DRAGTEACHRECORDRESULT"))
+(shadow '*FILE_SAVE_FAILED* (find-package "UPPERLIMB::DRAGTEACHRECORDRESULT"))
+(defconstant upperlimb::DragTeachRecordResult::*FILE_SAVE_FAILED* 3)
+(intern "*USER_OPERATION_EXCEPTION*" (find-package "UPPERLIMB::DRAGTEACHRECORDRESULT"))
+(shadow '*USER_OPERATION_EXCEPTION* (find-package "UPPERLIMB::DRAGTEACHRECORDRESULT"))
+(defconstant upperlimb::DragTeachRecordResult::*USER_OPERATION_EXCEPTION* 4)
+
+(defun upperlimb::DragTeachRecordResult-to-symbol (const)
+  (cond
+        ((= const 0) 'upperlimb::DragTeachRecordResult::*SUCCESS*)
+        ((= const 1) 'upperlimb::DragTeachRecordResult::*ROBOT_CONTROL_STATE_EXCEPTION*)
+        ((= const 2) 'upperlimb::DragTeachRecordResult::*FILE_NAME_EXISTED*)
+        ((= const 3) 'upperlimb::DragTeachRecordResult::*FILE_SAVE_FAILED*)
+        ((= const 4) 'upperlimb::DragTeachRecordResult::*USER_OPERATION_EXCEPTION*)
+        (t nil)))
+
+(defclass upperlimb::DragTeachRecordResult
+  :super ros::object
+  :slots (_success _message _name _total_time _state_code ))
+
+(defmethod upperlimb::DragTeachRecordResult
+  (:init
+   (&key
+    ((:success __success) nil)
+    ((:message __message) "")
+    ((:name __name) "")
+    ((:total_time __total_time) 0.0)
+    ((:state_code __state_code) 0)
+    )
+   (send-super :init)
+   (setq _success __success)
+   (setq _message (string __message))
+   (setq _name (string __name))
+   (setq _total_time (float __total_time))
+   (setq _state_code (round __state_code))
+   self)
+  (:success
+   (&optional (__success :null))
+   (if (not (eq __success :null)) (setq _success __success)) _success)
+  (:message
+   (&optional __message)
+   (if __message (setq _message __message)) _message)
+  (:name
+   (&optional __name)
+   (if __name (setq _name __name)) _name)
+  (:total_time
+   (&optional __total_time)
+   (if __total_time (setq _total_time __total_time)) _total_time)
+  (:state_code
+   (&optional __state_code)
+   (if __state_code (setq _state_code __state_code)) _state_code)
+  (:serialization-length
+   ()
+   (+
+    ;; bool _success
+    1
+    ;; string _message
+    4 (length _message)
+    ;; string _name
+    4 (length _name)
+    ;; float64 _total_time
+    8
+    ;; int32 _state_code
+    4
+    ))
+  (:serialize
+   (&optional strm)
+   (let ((s (if strm strm
+              (make-string-output-stream (send self :serialization-length)))))
+     ;; bool _success
+       (if _success (write-byte -1 s) (write-byte 0 s))
+     ;; string _message
+       (write-long (length _message) s) (princ _message s)
+     ;; string _name
+       (write-long (length _name) s) (princ _name s)
+     ;; float64 _total_time
+       (sys::poke _total_time (send s :buffer) (send s :count) :double) (incf (stream-count s) 8)
+     ;; int32 _state_code
+       (write-long _state_code s)
+     ;;
+     (if (null strm) (get-output-stream-string s))))
+  (:deserialize
+   (buf &optional (ptr- 0))
+   ;; bool _success
+     (setq _success (not (= 0 (sys::peek buf ptr- :char)))) (incf ptr- 1)
+   ;; string _message
+     (let (n) (setq n (sys::peek buf ptr- :integer)) (incf ptr- 4) (setq _message (subseq buf ptr- (+ ptr- n))) (incf ptr- n))
+   ;; string _name
+     (let (n) (setq n (sys::peek buf ptr- :integer)) (incf ptr- 4) (setq _name (subseq buf ptr- (+ ptr- n))) (incf ptr- n))
+   ;; float64 _total_time
+     (setq _total_time (sys::peek buf ptr- :double)) (incf ptr- 8)
+   ;; int32 _state_code
+     (setq _state_code (sys::peek buf ptr- :integer)) (incf ptr- 4)
+   ;;
+   self)
+  )
+
+(setf (get upperlimb::DragTeachRecordResult :md5sum-) "9f3848e7072c9944fd10bcceb3a57996")
+(setf (get upperlimb::DragTeachRecordResult :datatype-) "upperlimb/DragTeachRecordResult")
+(setf (get upperlimb::DragTeachRecordResult :definition-)
+      "# ====== DO NOT MODIFY! AUTOGENERATED FROM AN ACTION DEFINITION ======
+bool success            # 执行结果
+string message          # 执行结果信息
+string name             # 最后生成的文件名称
+float64 total_time      # 轨迹的当前总时长
+int32 state_code        # 状态码
+
+
+byte SUCCESS                          = 0           # 当前无法记录(机器人状态不允许执行动作)
+byte ROBOT_CONTROL_STATE_EXCEPTION    = 1           # 轨迹记录过程中退出了示教模式或因为当前不在示教模式而无法进入轨迹记录状态
+byte FILE_NAME_EXISTED                = 2           # 给定的文件名已存在
+byte FILE_SAVE_FAILED                 = 3           # 文件保存失败
+byte USER_OPERATION_EXCEPTION         = 4           # 用户操作异常(取消/新数据等)
+
+
+")
+
+
+
+(provide :upperlimb/DragTeachRecordResult "9f3848e7072c9944fd10bcceb3a57996")
+
+

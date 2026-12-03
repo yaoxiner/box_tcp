@@ -1,0 +1,14 @@
+# Request
+string raw_input         # 原始输入文本
+string context_id        # 会话上下文ID
+bool enable_speaker      # 是否输出到喇叭
+string llm_profile       # 单轮LLM profile，可为空
+---
+# Response
+bool success             # 执行是否成功
+string message           # 返回消息
+int32 status             # 状态码
+string result            # 生成的回复文本
+---
+# Feedback 
+string response          # 大模型实时反馈文本

@@ -1,0 +1,8 @@
+#速度控制开关
+bool start  # true=启动, false=停止
+float64 vx
+float64 vy
+float64 omega
+---
+bool success
+string message

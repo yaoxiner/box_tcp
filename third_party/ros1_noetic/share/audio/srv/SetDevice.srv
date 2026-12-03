@@ -1,0 +1,13 @@
+# 设备选择服务
+# 用于麦克风设备选择: /zj_humanoid/audio/microphone/select_device
+# 用于扬声器设备选择: /zj_humanoid/audio/speaker/select_device
+
+# Request
+string name               # 设备名称
+
+---
+
+# Response
+bool success              # 执行是否成功
+string message            # 返回消息
+int32 status              # 状态码 (200=OK, 400=Bad Request, 404=Not Found, 500=Internal Error)

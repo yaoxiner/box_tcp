@@ -1,0 +1,5 @@
+string wifi_name
+string wifi_password
+---
+bool success
+string message

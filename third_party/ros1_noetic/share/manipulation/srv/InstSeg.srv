@@ -1,0 +1,10 @@
+# Request
+string[] labels   # 物品名称列表
+sensor_msgs/Image color_image    # 场景彩色图像
+sensor_msgs/Image depth_image    # 场景深度图像
+---
+# Response
+bool success  # 是否成功
+string message  # 反馈信息
+bool have_objs    # 是否检测到物体的标志
+manipulation/DetItem[] items    # 分割消息，每个项目包括标签、置信度、边界框和掩码

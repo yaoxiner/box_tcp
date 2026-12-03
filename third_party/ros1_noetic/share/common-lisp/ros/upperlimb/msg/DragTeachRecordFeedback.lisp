@@ -1,0 +1,107 @@
+; Auto-generated. Do not edit!
+
+
+(cl:in-package upperlimb-msg)
+
+
+;//! \htmlinclude DragTeachRecordFeedback.msg.html
+
+(cl:defclass <DragTeachRecordFeedback> (roslisp-msg-protocol:ros-message)
+  ((name
+    :reader name
+    :initarg :name
+    :type cl:string
+    :initform "")
+   (total_time
+    :reader total_time
+    :initarg :total_time
+    :type cl:float
+    :initform 0.0))
+)
+
+(cl:defclass DragTeachRecordFeedback (<DragTeachRecordFeedback>)
+  ())
+
+(cl:defmethod cl:initialize-instance :after ((m <DragTeachRecordFeedback>) cl:&rest args)
+  (cl:declare (cl:ignorable args))
+  (cl:unless (cl:typep m 'DragTeachRecordFeedback)
+    (roslisp-msg-protocol:msg-deprecation-warning "using old message class name upperlimb-msg:<DragTeachRecordFeedback> is deprecated: use upperlimb-msg:DragTeachRecordFeedback instead.")))
+
+(cl:ensure-generic-function 'name-val :lambda-list '(m))
+(cl:defmethod name-val ((m <DragTeachRecordFeedback>))
+  (roslisp-msg-protocol:msg-deprecation-warning "Using old-style slot reader upperlimb-msg:name-val is deprecated.  Use upperlimb-msg:name instead.")
+  (name m))
+
+(cl:ensure-generic-function 'total_time-val :lambda-list '(m))
+(cl:defmethod total_time-val ((m <DragTeachRecordFeedback>))
+  (roslisp-msg-protocol:msg-deprecation-warning "Using old-style slot reader upperlimb-msg:total_time-val is deprecated.  Use upperlimb-msg:total_time instead.")
+  (total_time m))
+(cl:defmethod roslisp-msg-protocol:serialize ((msg <DragTeachRecordFeedback>) ostream)
+  "Serializes a message object of type '<DragTeachRecordFeedback>"
+  (cl:let ((__ros_str_len (cl:length (cl:slot-value msg 'name))))
+    (cl:write-byte (cl:ldb (cl:byte 8 0) __ros_str_len) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 8) __ros_str_len) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 16) __ros_str_len) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 24) __ros_str_len) ostream))
+  (cl:map cl:nil #'(cl:lambda (c) (cl:write-byte (cl:char-code c) ostream)) (cl:slot-value msg 'name))
+  (cl:let ((bits (roslisp-utils:encode-double-float-bits (cl:slot-value msg 'total_time))))
+    (cl:write-byte (cl:ldb (cl:byte 8 0) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 8) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 16) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 24) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 32) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 40) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 48) bits) ostream)
+    (cl:write-byte (cl:ldb (cl:byte 8 56) bits) ostream))
+)
+(cl:defmethod roslisp-msg-protocol:deserialize ((msg <DragTeachRecordFeedback>) istream)
+  "Deserializes a message object of type '<DragTeachRecordFeedback>"
+    (cl:let ((__ros_str_len 0))
+      (cl:setf (cl:ldb (cl:byte 8 0) __ros_str_len) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 8) __ros_str_len) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 16) __ros_str_len) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 24) __ros_str_len) (cl:read-byte istream))
+      (cl:setf (cl:slot-value msg 'name) (cl:make-string __ros_str_len))
+      (cl:dotimes (__ros_str_idx __ros_str_len msg)
+        (cl:setf (cl:char (cl:slot-value msg 'name) __ros_str_idx) (cl:code-char (cl:read-byte istream)))))
+    (cl:let ((bits 0))
+      (cl:setf (cl:ldb (cl:byte 8 0) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 8) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 16) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 24) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 32) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 40) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 48) bits) (cl:read-byte istream))
+      (cl:setf (cl:ldb (cl:byte 8 56) bits) (cl:read-byte istream))
+    (cl:setf (cl:slot-value msg 'total_time) (roslisp-utils:decode-double-float-bits bits)))
+  msg
+)
+(cl:defmethod roslisp-msg-protocol:ros-datatype ((msg (cl:eql '<DragTeachRecordFeedback>)))
+  "Returns string type for a message object of type '<DragTeachRecordFeedback>"
+  "upperlimb/DragTeachRecordFeedback")
+(cl:defmethod roslisp-msg-protocol:ros-datatype ((msg (cl:eql 'DragTeachRecordFeedback)))
+  "Returns string type for a message object of type 'DragTeachRecordFeedback"
+  "upperlimb/DragTeachRecordFeedback")
+(cl:defmethod roslisp-msg-protocol:md5sum ((type (cl:eql '<DragTeachRecordFeedback>)))
+  "Returns md5sum for a message object of type '<DragTeachRecordFeedback>"
+  "dcad56ae3cbb5defcc3f095ac90bbae2")
+(cl:defmethod roslisp-msg-protocol:md5sum ((type (cl:eql 'DragTeachRecordFeedback)))
+  "Returns md5sum for a message object of type 'DragTeachRecordFeedback"
+  "dcad56ae3cbb5defcc3f095ac90bbae2")
+(cl:defmethod roslisp-msg-protocol:message-definition ((type (cl:eql '<DragTeachRecordFeedback>)))
+  "Returns full string definition for message of type '<DragTeachRecordFeedback>"
+  (cl:format cl:nil "# ====== DO NOT MODIFY! AUTOGENERATED FROM AN ACTION DEFINITION ======~%string name~%float64 total_time      # 轨迹的当前总时长~%~%~%~%~%~%"))
+(cl:defmethod roslisp-msg-protocol:message-definition ((type (cl:eql 'DragTeachRecordFeedback)))
+  "Returns full string definition for message of type 'DragTeachRecordFeedback"
+  (cl:format cl:nil "# ====== DO NOT MODIFY! AUTOGENERATED FROM AN ACTION DEFINITION ======~%string name~%float64 total_time      # 轨迹的当前总时长~%~%~%~%~%~%"))
+(cl:defmethod roslisp-msg-protocol:serialization-length ((msg <DragTeachRecordFeedback>))
+  (cl:+ 0
+     4 (cl:length (cl:slot-value msg 'name))
+     8
+))
+(cl:defmethod roslisp-msg-protocol:ros-message-to-list ((msg <DragTeachRecordFeedback>))
+  "Converts a ROS message object to a list"
+  (cl:list 'DragTeachRecordFeedback
+    (cl:cons ':name (name msg))
+    (cl:cons ':total_time (total_time msg))
+))

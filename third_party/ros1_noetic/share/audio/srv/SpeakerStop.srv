@@ -1,0 +1,11 @@
+# 停止播放服务 - 清空播放队列并停止当前播放
+# 服务名: /zj_humanoid/audio/speaker/stop
+# 用途: TTS等上游在发送新一轮音频前调用，实现打断式播放
+
+# Request (空)
+
+---
+
+# Response
+bool success              # 执行是否成功
+string message            # 返回消息

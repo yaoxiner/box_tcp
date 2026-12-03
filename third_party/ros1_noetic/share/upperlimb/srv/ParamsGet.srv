@@ -1,0 +1,5 @@
+int8 arm_type                          # 机器人身体部位。 可以通过8421码进行叠加。参考 ArmTypeEnum.msg
+---
+bool success
+string message
+float64[] params                       # 参数

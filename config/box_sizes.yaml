@@ -1,0 +1,13 @@
+# Readable catalog of the CAD boxes currently in this project.
+# Runtime dimensions in grasp/config/boxes.yaml must match this list.
+schema_version: 1
+units: mm
+dimensions_order: [length, width, height]
+model_axes: {x: length, y: width, z: height}
+boxes:
+  box_085x037x062:
+    dimensions_mm: [85, 37, 62]
+    cad_obj: models/box_085x037x062/box_085x037x062_meters.obj
+  box_060x025x140:
+    dimensions_mm: [60, 25, 140]
+    cad_obj: models/box_060x025x140/box_060x025x140_meters.obj

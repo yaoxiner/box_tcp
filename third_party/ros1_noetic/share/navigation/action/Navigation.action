@@ -1,0 +1,21 @@
+# Navigation.action
+
+std_msgs/Header header
+TaskType task_type            # 任务类型
+Waypoint[] waypoints          # 路径点 (最后一个为目标点, 其余为途经点; size >= 1)
+Translation translation       # 平移要求
+
+---
+
+std_msgs/Header header
+duration duration             # 用时 (min)
+float64 distance_deviation    # 到达距离偏差 (m)
+float64 heading_deviation     # 到达航向偏差 (red)
+NavigationState state         # 完成状态 (Succeeded/Failed/Cancelled/Aborted)
+ErrorInfo[] causes            # 未成功原因
+
+---
+
+std_msgs/Header header
+NavigationState state         # 算法状态
+ErrorInfo[] faults            # 故障信息

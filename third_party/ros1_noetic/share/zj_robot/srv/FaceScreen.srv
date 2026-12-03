@@ -1,0 +1,7 @@
+# text_display.srv
+string text           # 要展示的内容，可以为空
+bool force_stop       # 是否强制终止当前显示
+---
+bool success          # 是否成功
+string message        # 返回提示或异常信息
+int32 status_code     #状态码（0 = 成功，1 = 无活跃显示，2 = 显示冲突，3 = 初始化失败）

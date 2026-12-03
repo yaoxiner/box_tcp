@@ -1,0 +1,20 @@
+# 上肢模块状态
+bool upper_limb_ok
+# 灵巧手模块状态
+bool dexterous_hand_ok
+# 下肢模块状态
+bool lower_limb_ok
+# 四目相机（CAM_A - CAM_D）状态
+bool cam_a_ok
+bool cam_b_ok
+bool cam_c_ok
+bool cam_d_ok
+# 深度相机（realsense_up、realsense_down）状态
+bool realsense_up_ok
+bool realsense_down_ok
+# 定位模块状态
+bool localization_module_ok
+# 导航模块状态
+bool navigation_module_ok
+# 语音模块状态
+bool voice_module_ok

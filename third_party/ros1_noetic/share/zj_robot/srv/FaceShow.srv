@@ -1,0 +1,9 @@
+# 请求部分：指定要播放的媒体信息
+string media_path    # 媒体文件路径，可以是图片或视频
+bool loop            # 是否循环播放，true为循环，false为播放一次
+float32 duration       # 播放时长(秒)，0表示直到结束
+---
+# 响应部分：返回播放操作的结果
+bool success         # 操作是否成功
+string message       # 状态信息，如成功或错误原因
+int32 status_code    # 状态码，0表示成功，非0表示错误类型

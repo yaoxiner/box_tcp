@@ -1,0 +1,23 @@
+float64[] joints                # 关节角       [rad]
+int8 arm_type                   # 参与笛卡尔空间规划的机器人身体部位(必须有左臂或右臂或双臂的索引). 仅当全身控制时有用,用来指定当前要控制的目标部位,可以通过8421码进行叠加。参考 ArmTypeEnum.msg Add on 1.4.0+
+---
+bool success
+string message
+geometry_msgs/Pose pose         # tcp的位姿     xyz:[m]
+geometry_msgs/Pose[] pose_array # 对应的位姿数组  xyz:[m] 仅当全身控制时在pose_array中返回数据,当指定的armtype为多部位时,该数组对应各个部位的pose
+
+
+
+# 关节角需要补全所有的数据
+
+
+#* robot model - arm type joint data length
+#* ------------------------------------------------
+#* | ID | ArmType   | WA1 | U1 | I2 | WA2 |
+#* ------------------------------------------------
+#* | 1  | LEFT_ARM  |  7  | 7  | 7  |  8  |
+#* | 2  | RIGHT_ARM |  7  | 7  | 7  |  8  |
+#* | 4  | NECK      |  2  | 2  | 2  |  2  |
+#* | 8  | WAIST     |  2  | 1  | 2  |  4  |
+#* | 16 | LIFT      |  1  | 0  | 0  |  0  |
+#* ------------------------------------------------

@@ -1,0 +1,286 @@
+schema_version: 1
+dimensions_order: [length, width, height]
+model_axes: {x: length, y: width, z: height}
+units:
+  length: m
+  angle: rad
+source: /home/hmit/naviai_control/catkin_ws/src/humanoid_client
+
+grasp_geometry:
+  top_min_model_height_m: 0.040  # current pose CAD vertical height; 40 mm is allowed
+  small:
+    contact_face: large
+    mode: model_height_threshold
+    min_model_height_m: 0.140
+    short_mode: top
+    tall_mode: side
+  medium: {contact_face: large, mode: top}
+  large: {contact_face: medium, mode: top}
+
+robot:
+  base_frame: zj_humanoid/BASE
+  whole_body_arm_type:
+    right: 10   # right arm 2 + waist 8
+    left: 9     # left arm 1 + waist 8
+    dual: 11    # both arms 1 + 2 + waist 8; only for dual-arm targets
+  side_pregrasp_test:
+    arm_type: 11  # pose[0]=left target, pose[1]=right target
+    start_tcp_pose_base:
+      left:
+        position_m: [0.33192485158718676, 0.35123115099012053, 0.6903977463620597]
+        quaternion_xyzw: [0.46006458682959306, -0.5316581387796626, -0.4171729737486326, 0.5758879312751602]
+        topic_stamp: 1795765684.477715170
+        source_topic: /zj_humanoid/upperlimb/tcp_pose/left_arm
+      right:
+        position_m: [0.3316368071515762, -0.351382850033041, 0.6904082191406264]
+        quaternion_xyzw: [-0.46024171589076013, -0.5315163098265563, 0.416907413861926, 0.5760695996225192]
+        topic_stamp: 1795765685.537714768
+        source_topic: /zj_humanoid/upperlimb/tcp_pose/right_arm
+    max_start_position_error_m: 0.03
+    max_start_orientation_error_deg: 10.0
+    offset_base_m:
+      right: [-0.1, -0.2, 0.15]
+      left: [-0.1, 0.2, 0.15]
+    right_orientation_seed:
+      tcp_local_z_roll_deg: 180.0
+      base_z_yaw_deg: -40.0
+      source: box_085x037x062_right_side_trial_2026_11_26
+      status: unverified_for_new_box
+  arm_joint_order:
+    left: [Chest_Z_L, Shoulder_Y_L, Shoulder_X_L, Shoulder_Z_L, Elbow_L, Wrist_Z_L, Wrist_Y_L, Wrist_X_L]
+    right: [Chest_Z_R, Shoulder_Y_R, Shoulder_X_R, Shoulder_Z_R, Elbow_R, Wrist_Z_R, Wrist_Y_R, Wrist_X_R]
+  arm_joint_limits_rad:
+    left: [[-0.9948, 0.3438], [-3.2638, 1.1694], [-0.3526, 2.7402], [-2.8885, 2.8885], [-2.0420, 0.0820], [-2.9147, 2.9147], [-1.5184, 1.2566], [-1.5184, 1.5184]]
+    right: [[-0.3438, 0.9948], [-3.2638, 1.1694], [-2.7402, 0.3526], [-2.8885, 2.8885], [-2.0420, 0.0820], [-2.9147, 2.9147], [-1.5184, 1.2566], [-1.5184, 1.5184]]
+  hand_joint_order: [THUMB_MP, THUMB_CMC, INDEX, MIDDLE, RING, LITTLE]
+  hand_joint_state_names:
+    left: [THUMB_MP_LEFT, THUMB_CMC_LEFT, INDEX_MCP_LEFT, MIDDLE_MCP_LEFT, RING_MCP_LEFT, LITTLE_MCP_LEFT]
+    right: [THUMB_MP_RIGHT, THUMB_CMC_RIGHT, INDEX_MCP_RIGHT, MIDDLE_MCP_RIGHT, RING_MCP_RIGHT, LITTLE_MCP_RIGHT]
+  hand_joint_limits_rad: [[-0.7854, 0.7854], [-0.3491, 1.5708], [0.0, 1.3963], [0.0, 1.3963], [0.0, 1.3963], [0.0, 1.3963]]
+  arm_joint_state_topic: /zj_humanoid/upperlimb/joint_states
+  hand_joint_state_topic: /zj_humanoid/hand/joint_states
+  hand_services:
+    left: /zj_humanoid/hand/joint_switch/left
+    right: /zj_humanoid/hand/joint_switch/right
+  hand_grip_calibration_samples:
+    right:
+      - thickness_m: 0.025
+        initial_q_rad: [-0.57, -0.01, 0.36, 0.34, 0.34, 0.29]
+        thumb_only_q_rad: [-0.57, 1.2, 0.36, 0.34, 0.34, 0.29]
+        contact_q_rad: [0.32, 1.2, 0.47, 0.50, 0.50, 0.46]
+        previous_contact_q_rad: [0.3, 1.2, 0.45, 0.48, 0.48, 0.44]
+        source: operator_contact_adjustment_2026_12_01
+        status: provisional_updated_contact_trial
+    left:
+      - thickness_m: 0.025
+        initial_q_rad: [-0.57, -0.01, 0.36, 0.34, 0.34, 0.29]
+        thumb_only_q_rad: [-0.57, 1.2, 0.36, 0.34, 0.34, 0.29]
+        contact_q_rad: [0.32, 1.2, 0.47, 0.50, 0.50, 0.46]
+        contact_delta_from_right_q_rad: [0.02, 0.0, 0.02, 0.02, 0.02, 0.02]
+        source: operator_left_contact_adjustment_2026_12_01
+        status: provisional_left_contact_trial
+  top_face_frame_template:
+    source_run: outputs/top_pregrasp_start_box_060x025x140_20261202_143419_893848365
+    status: one_right_hand_25mm_trial_left_orientation_unverified
+    anchor: upper_edge_midpoint_of_opposed_contact_faces
+    reference_pregrasp_clearance_above_top_m: 0.15
+    reference_away_tilt_deg: 40.0
+    reference_top_face_outward_base: [0.013543447032118822, -0.02123974680834244, 0.9996826737510288]
+    reference_pinch_axis_base: [0.9929375560518675, 0.11813246289087101, -0.010942165831380881]
+    arm_selection_min_far_near_y_ratio: 0.20  # 25 mm gap -> 5 mm lateral tie; scales with box size
+    left_tcp_correction_at_reference_base_m: [0.01, 0.01, 0.01]
+    left_tcp_correction_source: boxes.box_060x025x140.left_side_position_correction_2026_12_01
+    reference_dimensions_face_m: [0.025, 0.140, 0.060]  # pinch, tangent, up
+    half_extent_sign_face: [-1, 1, 1]
+    right_tcp_quaternion_xyzw: [-0.23566775029469736, -0.23918037742265, 0.6832641755960817, 0.6483853212974534]
+    left_tcp_quaternion_xyzw: [0.2494955737772132, -0.22471871336981322, -0.678337070229496, 0.6535382756040068]
+    observation_offset_face_m: [-0.0010942165831381665, 0.0022689663040972256, 0.24996826737510297]
+    pregrasp_offset_face_m: [-0.05019398609416254, 0.007027611528435952, 0.19930696133594555]
+    grasp_offset_face_m: [-0.04888092619439684, 0.004304851963519282, 0.07934504048582208]
+  side_grasp_lateral_trial_correction_m:
+    right: 0.02
+    left: -0.02
+
+boxes:
+  box_060x025x140:
+    dimensions_m: [0.060, 0.025, 0.140]
+    visual_mesh: box_060x025x140_meters.obj
+    hand_calibration_status: pending
+    top_grasp_tuning:
+      status: pregrasp_reached_grasp_point_under_trial
+      pregrasp_recorded_on: '2026-12-02'
+      pregrasp_source_run: outputs/top_pregrasp_start_box_060x025x140_20261202_143419_893848365
+      supported_face_down_for_motion: medium
+      contact_face: large
+      finger_gap_m: 0.025
+      hand_contact_sample: robot.hand_grip_calibration_samples  # reuse selected arm's 25 mm side-grasp sample
+      hand_contact_status: operator_approved_reuse_25mm_side_grasp_2026_12_02
+      pregrasp_clearance_above_top_m: 0.15
+      reference_high_observation_extra_base_z_m: 0.10
+      reference_pregrasp_from_high_observation_base_m: [-0.05, 0.0, -0.05]
+      reference_grasp_from_pregrasp_base_m: [0.0, 0.0, -0.12]
+      away_from_robot_tilt_deg: 40.0  # provisional top TCP -Z tilt toward BASE +X
+      lift_base_z_m: 0.20
+      right_orientation_source: right_top_demo_axis_aligned_unverified_closing_axis
+      left_orientation_source: mirrored_right_top_demo_unverified
+      note: 预抓点已到位；首次抓取试验点比预抓点基座Z低0.10m且已到位，下一点继续降低0.02m；实际接触仍待验证
+    side_grasp_tuning:
+      status: preliminary_tuned_both_hands_operator_reported
+      recorded_on: '2026-12-01'
+      record: grasp/records/2026-12-01_side_grasp_preliminary.md
+      motion_service_at_recording: /zj_humanoid/upperlimb/movej_by_pose/whole_body
+      arm_type: 11
+      reference_approach_span_m: 0.060  # two large faces each extend 60 mm along side entry
+      reference_contact_gap_m: 0.025
+      reference_vertical_span_m: 0.140
+      operator_note: 当前运动服务表现有些怪，后续可能更换服务；位置和手势参数单独保留
+    right_side_trial_2026_11_30:
+      source_pregrasp: outputs/side_sam2_box_060x025x140_20261130_140533/side_pregrasp_preview.json
+      successful_run: outputs/side_full_box_060x025x140_20261130_161858
+      reference_box_horizontal_yaw_deg: -0.6226192016488927
+      reference_yaw_source: outputs/side_full_box_060x025x140_20261130_161858/orientation.json
+      feedback: 右手侧抓大概可以，开始试左手侧抓
+      pregrasp_tcp_offset_base_m: [-0.053192854, -0.123233257, 0.15]
+      grasp_tcp_offset_base_m: [-0.053192854, -0.123233257, 0.000603184]
+      lift_tcp_offset_base_m: [-0.053192854, -0.123233257, 0.200603184]
+      contact_thickness_m: 0.025
+      right_hand_grip_sample_thickness_m: 0.025
+      status: approximate_success_operator_reported
+      calibration_scope: one_box_one_right_hand_trial
+      size_and_pose_generalization: not_established
+    left_side_trial_2026_11_30:
+      source_visual: outputs/side_full_box_060x025x140_20261130_162611
+      checked_preview: outputs/side_sam2_box_060x025x140_20261130_163340/side_pregrasp_preview.json
+      reference_box_horizontal_yaw_deg: -20.457699221066733
+      reference_yaw_source: outputs/left_full_box_060x025x140_20261130_165004/orientation.json
+      orientation_source: mirrored_right_successful_trial
+      base_z_yaw_deg: 40.0
+      rejected_base_z_yaw_deg: 50.0
+      rejected_yaw_run: outputs/left_full_box_060x025x140_20261130_170707
+      yaw_trial_feedback: 左手试加50度后用户反馈朝向错误，已恢复40度
+      pregrasp_tcp_offset_base_m: [-0.053192854, 0.123233257, 0.15]
+      grasp_tcp_offset_base_m: [-0.053192854, 0.123233257, 0.000603184]
+      contact_tcp_offset_base_m: [-0.053192854, 0.123233257, 0.000603184]
+      lift_tcp_offset_base_m: [-0.053192854, 0.123233257, 0.200603184]
+      hand_grip_sample_thickness_m: 0.025
+      status: unadjusted_mirrored_initial_trial
+      position_orientation_and_hand_calibrated: false
+    left_side_validation_2026_12_01:
+      successful_run: outputs/left_full_box_060x025x140_20261201_101211
+      observed_box_horizontal_yaw_deg: -1.3421202004331734
+      pregrasp_tcp_offset_base_m: [-0.05738656736200041, 0.12133712224171113, 0.15]
+      grasp_tcp_offset_base_m: [-0.05738656736200041, 0.12133712224171113, 0.000603184]
+      source_mode: mirror_right_trial_for_left_flat_compare
+      estimated_position_error_m: 0.005
+      error_direction_base: null
+      status: operator_observed_about_5mm_position_error
+      note: 此次实际摆放角约-1.34度，仅为验证样本；左手计算基准取右手参考角的相反数，不从此样本反推
+    left_side_position_correction_2026_12_01:
+      correction_at_mirrored_reference_base_m: [0.01, 0.01, 0.01]
+      source: operator_flat_box_left_hand_feedback
+      status: provisional_trial_value
+      note: 左手参考位置修正恢复为基座X、Y、Z各加1cm；XY修正随盒角旋转，Z保持竖直；右手位置不变
+  box_085x037x062:
+    dimensions_m: [0.085, 0.037, 0.062]
+    visual_mesh: box_085x037x062_meters.obj
+    observation:
+      offset_base_m: [-0.1, 0.0, 0.2]
+      v_rad_s: 0.1
+      acc_rad_s2: 0.1
+    right_top_grasp_demo_tcp_xyzw: [-0.2681506693617964, -0.3087322148042095, 0.65635541773194, 0.6340167219220945]
+    faces:
+      small:
+        down_face_size_m: [0.062, 0.037]
+        box_height_m: 0.085
+        grasp_mode: top
+        contact_face: large
+        contact_gap_m: 0.037
+        right:
+          tcp_template: top_demo_transfer_unvalidated
+          tcp_orientation_offset_rpy_rad: null
+          orientation_offset_trial:
+            tcp_local_z_roll_deg: 180.0
+            base_z_yaw_deg: -40.0
+            feedback: approximately_correct
+            observed_on: '2026-11-26'
+            status: archived_side_trial
+          trial_observations:
+            - observed_on: '2026-11-27'
+              source_pose: outputs/grasp_2026_11_27_final_pose.json
+              source_box_center_base_m: [0.672347263, -0.015465508, 0.573905889]
+              commanded_tcp_offset_base_m: [-0.072696263, -0.133209492, 0.010425111]
+              actual_tcp_base_m: [0.599154409, -0.148698765, 0.584509072]
+              actual_tcp_offset_base_m: [-0.073192854, -0.133233257, 0.010603184]
+              actual_tcp_quaternion_xyzw: [0.203597472, -0.675655551, 0.229787877, 0.670250086]
+              tcp_topic_stamp: 1795748728.293873
+              feedback: 当前盒子太矮，不适合侧抓；后续抓取规则待补充
+              verified_grasp: false
+          tcp_to_box_center_m: null
+          arm8_observation_q_rad: null
+          arm8_grasp_q_rad: null
+          hand6_open_q_rad: null
+          hand6_pregrasp_q_rad: null
+          hand6_contact_q_rad: null
+          verified_grasp: false
+        left:
+          tcp_template: null
+          tcp_orientation_offset_rpy_rad: null
+          tcp_to_box_center_m: null
+          arm8_observation_q_rad: null
+          arm8_grasp_q_rad: null
+          hand6_open_q_rad: null
+          hand6_pregrasp_q_rad: null
+          hand6_contact_q_rad: null
+          verified_grasp: false
+      medium:
+        down_face_size_m: [0.085, 0.037]
+        box_height_m: 0.062
+        grasp_mode: top
+        contact_face: large
+        contact_gap_m: 0.037
+        right:
+          tcp_template: top_demo_reference
+          tcp_orientation_offset_rpy_rad: null
+          tcp_to_box_center_m: null
+          arm8_observation_q_rad: null
+          arm8_grasp_q_rad: null
+          hand6_open_q_rad: null
+          hand6_pregrasp_q_rad: null
+          hand6_contact_q_rad: null
+          verified_grasp: false
+        left:
+          tcp_template: null
+          tcp_orientation_offset_rpy_rad: null
+          tcp_to_box_center_m: null
+          arm8_observation_q_rad: null
+          arm8_grasp_q_rad: null
+          hand6_open_q_rad: null
+          hand6_pregrasp_q_rad: null
+          hand6_contact_q_rad: null
+          verified_grasp: false
+      large:
+        down_face_size_m: [0.085, 0.062]
+        box_height_m: 0.037
+        grasp_mode: top
+        contact_face: medium
+        contact_gap_m: 0.062
+        right:
+          tcp_template: top_demo_transfer_unvalidated
+          tcp_orientation_offset_rpy_rad: null
+          tcp_to_box_center_m: null
+          arm8_observation_q_rad: null
+          arm8_grasp_q_rad: null
+          hand6_open_q_rad: null
+          hand6_pregrasp_q_rad: null
+          hand6_contact_q_rad: null
+          verified_grasp: false
+        left:
+          tcp_template: null
+          tcp_orientation_offset_rpy_rad: null
+          tcp_to_box_center_m: null
+          arm8_observation_q_rad: null
+          arm8_grasp_q_rad: null
+          hand6_open_q_rad: null
+          hand6_pregrasp_q_rad: null
+          hand6_contact_q_rad: null
+          verified_grasp: false

@@ -1,0 +1,29 @@
+
+
+string name             # 动作名称(如加载时指定别名,则为别名;如加载时未指定别名则为动作文件名称)
+float64 v               # 运行到上述指定动作第一个点的最大速度    [rad/s]
+float64 acc             # 运行到上述指定动作第一个点的最大加速度  [rad/s^2]
+float64 t               # 从当前位置运行到上述指定动作第一个点的总时长;当给定该参数的时候,忽略v和acc参数.    [s]
+---
+bool success            # 执行结果
+string message          # 执行结果信息
+int32 state_code        # 状态码
+
+# 状态码定义
+byte SUCCESS = 0                            # 执行成功
+byte MOTION_CANT_EXECUTE = 1                # 当前无法控制(机器人状态不允许执行动作)
+byte MOTION_NOT_FOUND = 2                   # 动作未找到(算法层或ROS层未加载该动作)
+byte MOTION_ALREADY_RUNNING = 3             # 已在执行其他动作(需要先停止当前动作)
+byte MOVE_TO_FIRST_POINT_FAILED = 4         # [准备阶段] 移动到第一个点失败
+byte MOTION_START_FAILED = 5                # [启动阶段] 动作启动失败(preloadedTrajMove调用失败)
+byte MOVE_TO_FIRST_POINT_PREEMPTED = 6      # [准备阶段] 移动到第一个点时被抢占
+byte MOTION_RUNNING_PREEMPTED = 7           # [执行阶段] 动作运行中被抢占
+byte MOTION_EXECUTION_EXCEPTION = 8         # [执行阶段] 动作执行失败(执行过程中轨迹状态异常)
+---
+string name
+int32 progress          # 执行进度百分比 [0-100]
+
+
+
+
+# 当不给定v&acc | t参数时,默认不运行到动作文件的第一个点,

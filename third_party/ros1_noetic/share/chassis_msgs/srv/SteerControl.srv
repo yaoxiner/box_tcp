@@ -1,0 +1,9 @@
+#舵轮控制开关
+bool start  # true=启动, false=停止
+float64 front_speed
+float64 front_angle  # 单位：度
+float64 rear_speed
+float64 rear_angle   # 单位：度
+---
+bool success
+string message

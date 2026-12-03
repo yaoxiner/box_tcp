@@ -1,0 +1,9 @@
+# Request
+sensor_msgs/Image color_image   # 场景彩色图像
+sensor_msgs/Image depth_image   # 场景深度图像
+manipulation/DetItem[] items    # 分割消息，每个项目包括标签、置信度、边界框和掩码
+---
+# Response
+bool success  # 是否成功
+string message  # 反馈信息
+manipulation/ObjPose[] obj_poses   # 估计的物体位姿列表，包括物体标签和估计的位姿

@@ -1,0 +1,8 @@
+string map_name
+float32 z_floor
+float32 z_ceil
+float32 resolution
+int32 scene
+---
+bool success
+string message

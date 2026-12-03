@@ -1,0 +1,6 @@
+weights/
+input/
+outputs/
+__pycache__/
+*.log
+models/*.pt

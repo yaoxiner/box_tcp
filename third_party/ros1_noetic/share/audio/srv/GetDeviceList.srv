@@ -1,0 +1,14 @@
+# 获取设备列表服务
+# 用于麦克风设备列表: /zj_humanoid/audio/microphone/get_devices_list
+# 用于扬声器设备列表: /zj_humanoid/audio/speaker/get_devices_list
+
+# Request
+# 无请求参数
+
+---
+
+# Response
+bool success              # 执行是否成功
+string message            # 返回消息
+int32 status              # 状态码
+string[] devicelist       # 设备列表

@@ -1,0 +1,6 @@
+{
+  "mode": "prompt_free",
+  "sam_model": "sam2.1_t.pt",
+  "sam_imgsz": 1024,
+  "min_mask_pixels": 250
+}

@@ -1,0 +1,6 @@
+# Request
+string target_label  # 要抓取的目标物体的标签，例如 "chip_can_ori"
+---
+# Response
+bool success  # 是否成功
+string message  # 反馈信息

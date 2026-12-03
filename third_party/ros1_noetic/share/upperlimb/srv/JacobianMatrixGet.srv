@@ -1,0 +1,5 @@
+int8 arm_type                               # 需要获取雅可比矩阵的机器人身体部位。参考 ArmTypeEnum.msg，通常为左臂或右臂
+---
+bool success
+string message
+std_msgs/Float64MultiArray[2] jacobian_matrix  # 指定身体部位对应的雅可比矩阵数据,0对应左臂, 1对应右臂

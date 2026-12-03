@@ -1,0 +1,8 @@
+# Request
+int16 scene_id  # 场景ID
+---
+# Response
+bool[] success  # 是否成功
+string message  # 反馈信息
+string which_scene  # 场景名称
+geometry_msgs/Pose[] scene_poses  # 场景位姿

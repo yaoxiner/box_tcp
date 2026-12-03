@@ -1,0 +1,13 @@
+string method
+string map_path
+float32 x_pos
+float32 y_pos
+float32 z_pos
+float32 x_ori
+float32 y_ori
+float32 z_ori
+float32 w_ori
+
+---
+bool success
+string message

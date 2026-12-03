@@ -1,0 +1,6 @@
+# Request
+string[] obstacle_names  # 加载的模型名称
+---
+# Response
+bool success  # 是否成功
+string message  # 反馈信息

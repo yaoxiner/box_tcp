@@ -1,0 +1,15 @@
+(cl:defpackage hand-srv
+  (:use )
+  (:export
+   "GESTURE"
+   "<GESTURE-REQUEST>"
+   "GESTURE-REQUEST"
+   "<GESTURE-RESPONSE>"
+   "GESTURE-RESPONSE"
+   "HANDJOINT"
+   "<HANDJOINT-REQUEST>"
+   "HANDJOINT-REQUEST"
+   "<HANDJOINT-RESPONSE>"
+   "HANDJOINT-RESPONSE"
+  ))
+

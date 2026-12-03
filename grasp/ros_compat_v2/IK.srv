@@ -1,0 +1,12 @@
+geometry_msgs/Pose[2] pose
+float64 q7
+float64[] q_init
+float64[] q_ref
+int8 arm_type
+---
+bool success
+string message
+int32 nums
+upperlimb/Joints[] joints
+int8[] arm_type
+float64[] phi

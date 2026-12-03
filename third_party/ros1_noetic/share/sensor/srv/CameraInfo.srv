@@ -1,0 +1,15 @@
+# Request
+---
+# Response
+bool success   # 是否成功
+string message # 返回消息
+string camera_name  # 相机名称/ID, ["CAM_A", "CAM_B", "CAM_C", "CAM_D"]
+uint32 height  # 图像分辨率
+uint32 width   # 图像分辨率
+string distortion_model  # 失真模型, e.g., "plumb_bob", "radtan"
+float64[] D  # 失真系数 D (k1, k2, p1, p2, k3, ...)
+# [fx, 0,  cx]
+# [0,  fy, cy]
+# [0,  0,  1 ]
+float64[9] K  # 内参矩阵 K (3x3), 以行主序展开为9个元素的数组
+geometry_msgs/Transform T_cam_body  # 外参: 相机在机器人本体坐标系下的位姿 (T_cam_body: Transform from body frame to camera frame)

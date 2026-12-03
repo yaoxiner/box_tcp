@@ -1,0 +1,7 @@
+int32 mode              # 0=进入标零模式, 1=执行标零, 2=退出标零模式, 3=查询关节映射
+string joint_ids        # 逗号分隔的关节ID或名称，如 "3,5,10" 或 "leftElbow,rightElbow"
+---
+bool success
+string message
+string[] failed_joints  # 失败的关节列表
+string[] success_joints # 成功的关节列表

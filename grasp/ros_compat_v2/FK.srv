@@ -1,0 +1,9 @@
+float64[] joints
+int8 arm_type
+---
+bool success
+string message
+geometry_msgs/Pose pose
+int8 arm_type
+geometry_msgs/Pose[] pose_array
+int8[] arm_type_array

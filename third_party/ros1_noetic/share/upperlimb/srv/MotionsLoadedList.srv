@@ -1,0 +1,4 @@
+---
+bool success
+string message
+upperlimb/MotionInfo[] motions        # 返回当前已经加载的所有动作信息

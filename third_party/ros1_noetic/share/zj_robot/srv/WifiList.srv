@@ -1,0 +1,7 @@
+# 请求部分（无参数）
+---
+# 响应部分
+bool success             # 操作是否成功
+string message           # 状态描述（成功/错误信息）
+int32 wifi_count         # WiFi热点数量
+string[] wifi_names      # WiFi信息数组，格式："BSSID|SSID"（例如："14:D8:64:73:95:0C|teleoperation_1"）

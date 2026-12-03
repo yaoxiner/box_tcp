@@ -1,0 +1,22 @@
+int8 arm_type               # 机器人类型,使用8421叠加使用。参考 ArmTypeEnum.msg
+
+byte LEFT_ARM  = 1          # 左臂ID
+byte RIGHT_ARM = 2          # 右臂ID
+byte NECK      = 4          # 颈部ID
+byte WAIST     = 8          # 腰部ID
+byte LIFT      = 16         # 升降ID
+---
+bool success
+string message
+
+
+#* robot model - arm type joint data length
+#* ------------------------------------------------
+#* | ID | ArmType   | WA1 | U1 | I2 | WA2 |
+#* ------------------------------------------------
+#* | 1  | LEFT_ARM  |  7  | 7  | 7  |  8  |
+#* | 2  | RIGHT_ARM |  7  | 7  | 7  |  8  |
+#* | 4  | NECK      |  2  | 2  | 2  |  2  |
+#* | 8  | WAIST     |  2  | 1  | 2  |  4  |
+#* | 16 | LIFT      |  1  | 0  | 0  |  0  |
+#* ------------------------------------------------

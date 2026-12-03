@@ -1,0 +1,4 @@
+float32 cpu_usage
+float32 temperature
+float32 memory_usage
+float32 disk_usage

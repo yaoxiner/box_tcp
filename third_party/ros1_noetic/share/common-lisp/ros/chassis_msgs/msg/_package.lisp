@@ -1,0 +1,27 @@
+(cl:defpackage chassis_msgs-msg
+  (:use )
+  (:export
+   "<AGVSTATE>"
+   "AGVSTATE"
+   "<MOTORINFO>"
+   "MOTORINFO"
+   "<MOTORSTATE>"
+   "MOTORSTATE"
+   "<ODOMINFO>"
+   "ODOMINFO"
+   "<POWERSTATUS>"
+   "POWERSTATUS"
+   "<POWERSTATUSSTAMPED>"
+   "POWERSTATUSSTAMPED"
+   "<STEERCOMMAND>"
+   "STEERCOMMAND"
+   "<STEERINFO>"
+   "STEERINFO"
+   "<STEERSTATE>"
+   "STEERSTATE"
+   "<TRIGGER>"
+   "TRIGGER"
+   "<TRIGGERSTAMPED>"
+   "TRIGGERSTAMPED"
+  ))
+

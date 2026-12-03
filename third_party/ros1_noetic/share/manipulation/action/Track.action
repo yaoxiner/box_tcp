@@ -1,0 +1,9 @@
+# Goal
+string label   # 要跟踪的物品名称
+---
+# Result
+bool success  # 是否成功
+string message  # 反馈信息
+---
+# Feedback
+string message  # 反馈信息

@@ -1,0 +1,29 @@
+
+string name             # 要回放的拖拽文件名称
+float64 v               # 运行到上述指定动作第一个点的最大速度    [rad/s]
+float64 acc             # 运行到上述指定动作第一个点的最大加速度  [rad/s^2]
+float64 t               # 从当前位置运行到上述指定动作第一个点的总时长;当给定该参数的时候,忽略v和acc参数.    [s]
+float64 start_time      # 起始时间      [s]
+float64 end_time        # 结束时间      [s]
+---
+bool success            # 执行结果
+string message          # 执行结果信息
+int32 state_code        # 状态码
+
+
+byte SUCCESS                          = 0           # 执行成功
+byte ROBOT_CONTROL_STATE_EXCEPTION    = 1           # 机器人控制状态异常，无法执行动作
+byte FILE_NAME_INVALID                = 2           # 文件名无效
+byte FILE_NOT_FOUND                   = 3           # 指定的文件不存在
+byte FILE_INVALID                     = 4           # 文件无效或损坏
+byte FILE_READ_FAILED                 = 5           # 文件读取失败
+byte REPLAY_START_FAILED              = 6           # 回放启动失败
+byte USER_OPERATION_EXCEPTION         = 7           # 用户操作异常(取消/新数据等)
+byte REPLAY_INTERRUPTED               = 8           # 回放被中断
+byte MOVE_TO_FIRST_POINT_FAILED       = 9           # 移动到第一个点失败
+byte MOVE_TO_FIRST_POINT_PREEMPTED    = 10          # 移动到第一个点被抢占
+byte INPUT_PARAM_INVALID              = 11          # 输入参数无效
+
+---
+string name
+int32 progress          # 执行进度百分比

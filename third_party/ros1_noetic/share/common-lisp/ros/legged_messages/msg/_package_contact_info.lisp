@@ -1,0 +1,24 @@
+(cl:in-package legged_messages-msg)
+(cl:export '(HEADER-VAL
+          HEADER
+          CMDCONTACTFLAG-VAL
+          CMDCONTACTFLAG
+          ESTCONTACTFLAG-VAL
+          ESTCONTACTFLAG
+          FUSIONPROBABILITY-VAL
+          FUSIONPROBABILITY
+          SWINGPHASE-VAL
+          SWINGPHASE
+          STANCEPHASE-VAL
+          STANCEPHASE
+          ENDEFFECTORCURRENTPOSITIONZ-VAL
+          ENDEFFECTORCURRENTPOSITIONZ
+          CONTACTFORCEZ-VAL
+          CONTACTFORCEZ
+          PPHASE-VAL
+          PPHASE
+          PHEIGHT-VAL
+          PHEIGHT
+          PFORCE-VAL
+          PFORCE
+))

@@ -1,0 +1,12 @@
+geometry_msgs/Pose pose           # tcp的位姿       xyz:[m]
+float64 q7                        # 第七关节角       [rad]       Deprecated on 1.4.0, 该参数传入不影响实际使用
+float64[] q_init                  # 起始关节角                   Add on 1.4.0, 该参数不传入默认使用当前关节位置,建议根据实际情况传入
+float64[] q_ref                   # 参考关节角                   Add on 1.4.0, 该参数不传入默认使用当前关节位置,建议根据实际情况传入
+int8 arm_type                     # 参与逆解的机器人身体部位(必须有左臂或右臂或双臂的索引). 仅当全身控制时有用,用来指定当前要控制的目标部位,可以通过8421码进行叠加。参考 ArmTypeEnum.msg
+---
+bool success                      # 是否有解
+string message                    # 提示信息
+int32 nums                        # 解的数量
+upperlimb/Joints[] joints         # 关节角          [rad]
+int8[] arm_type                   # 对应关节角对应的arm_type编码  Add on 1.4.0
+float64[] phi                     # 臂角,索引与逆解后的关节角对应   Deprecated on 1.4.0
